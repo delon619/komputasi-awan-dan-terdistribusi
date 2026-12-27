@@ -8,7 +8,7 @@ from flask import Flask, jsonify
 
 app = Flask(__name__)
 
-Delon_Tugek = "TODO: isi nama kelompok kalian"
+NAMA_KELOMPOK = Delon_Tugek
 
 @app.route("/")
 def index():
