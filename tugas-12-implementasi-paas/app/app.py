@@ -10,7 +10,6 @@ app = Flask(__name__)
 
 Delon_Tugek = "TODO: isi nama kelompok kalian"
 
-
 @app.route("/")
 def index():
     # TODO 1: kembalikan response yang menampilkan NAMA_KELOMPOK dan
