@@ -1,13 +1,13 @@
 # Jurnal Proses — Tugas 12
 
 ## Platform PaaS dipilih
-- Nama platform & alasan: ...
+- Nama platform & alasan: platform yang kami pilih adalah pythonanywhere karena render harus menggunakan kartu dan kartu kami didecline🗿
 
 ## Kendala saat deploy
-- Error build/start yang ditemui dan cara mengatasinya: ...
+- Error build/start yang ditemui dan cara mengatasinya: Hanya masalah kartu kredit yang tidak bisa digunakan untuk deploy di render, sehingga kami memilih pythonanywhere sebagai alternatif.
 
 ## Link aplikasi aktif
-- ...
+- https://delon.pythonanywhere.com/
 
 ## Log Penggunaan AI (Level 2)
 
