@@ -8,8 +8,12 @@ from flask import Flask, jsonify
 
 app = Flask(__name__)
 
+<<<<<<< HEAD
 
 NAMA_KELOMPOK = "Delon & Tugek"
+=======
+Delon_Tugek = "TODO: isi nama kelompok kalian"
+>>>>>>> tugek
 
 @app.route("/")
 def index():
@@ -18,7 +22,11 @@ def index():
     server_time = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     return jsonify({
         "service": "FoodGo PaaS Demo",
+<<<<<<< HEAD
         "nama_kelompok": NAMA_KELOMPOK,
+=======
+        "nama_kelompok": Delon_Tugek,
+>>>>>>> tugek
         "waktu_server": server_time,
         "endpoints": ["/", "/health"]
     })

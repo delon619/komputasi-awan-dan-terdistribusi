@@ -34,7 +34,34 @@ Jika kelompok kalian ingin coba platform lain (Railway, Fly.io, dll.) yang mungk
 
 1. Link aplikasi yang aktif + screenshot aplikasi diakses dari browser.
 2. Tabel perbandingan **tanggung jawab kalian vs tanggung jawab platform** (kaitkan ke *Shared Responsibility* yang akan dibahas lebih dalam di Tugas 14).
+| Aspek | Tanggung Jawab Kami | Tanggung Jawab Platform |
+|---|---|---|
+| Pusat data, server, jaringan | Tidak ada | Menyediakan dan merawat infrastruktur |
+| Sistem operasi | Menyesuaikan aplikasi dengan lingkungan yang tersedia | Instalasi, patch, dan keamanan OS |
+| Runtime Python | Memilih versi dan menguji kompatibilitas | Menyediakan pilihan versi Python |
+| Web server | Mengatur konfigurasi WSGI dan *reload* aplikasi | Menjalankan web server dan merutekan permintaan |
+| Library Python | Memilih, memasang, dan memperbarui (virtualenv/pip) | Menyediakan pip dan paket bawaan |
+| Kode aplikasi | Menulis, menguji, memperbaiki bug, *deploy* | Tidak ada |
+| HTTPS/TLS (subdomain bawaan) | Memakai URL `https://` | Menyediakan sertifikat |
+| Keamanan aplikasi | Validasi input, autentikasi, menjaga *secret* | Keamanan infrastruktur dan isolasi antarpengguna |
+| Data | Mengelola isi data, hak akses, dan *backup* | Menyediakan penyimpanan |
+| Akun | Kata sandi kuat, 2FA, menjaga token | Menyediakan mekanisme login |
+| Pemantauan | Memeriksa `/health` dan log error | Memantau server dan menyediakan log |
+
+**Kaitan dengan *Shared Responsibility*:** pada PaaS, platform mengurus lapisan bawah (perangkat keras sampai runtime), sedangkan kami tetap bertanggung jawab atas kode, data, konfigurasi, dan akses.
+
 3. Apa yang terjadi jika aplikasi kalian butuh **library sistem operasi khusus** yang tidak didukung platform PaaS (mis. driver khusus) — jelaskan kapan justru IaaS/kontainer custom (Tugas 11) lebih tepat dibanding PaaS.
+Apabila aplikasi membutuhkan ***library* sistem operasi khusus** (misalnya *driver* perangkat keras/kernel tertentu, paket sistem *native* spesifik, atau pengaturan *daemon*/penjadwalan di tingkat OS) yang tidak tersedia atau tidak diizinkan pada platform PaaS seperti PythonAnywhere:
+
+* **Dampak pada PaaS:** Proses instalasi atau konfigurasi di tingkat sistem operasi dapat gagal akibat keterbatasan hak akses (*root*/kernel), ketiadaan paket sistem, atau pembatasan isolasi *runtime* PaaS. Akibatnya, aplikasi berisiko tidak dapat berjalan atau harus dipaksa menggunakan *workaround* yang kurang stabil dan sulit dipelihara.
+* **Kapan IaaS atau Kontainer *Custom* (Tugas 11) Lebih Tepat:**
+  1. **Membutuhkan kontrol penuh atas OS, paket sistem, atau otomatisasi tingkat sistem:** Ketika aplikasi atau alur operasionalnya bergantung pada paket/utilitas sistem tertentu, konfigurasi *environment* khusus, atau penjadwalan/otomasi di tingkat OS (seperti penggunaan skrip, *cron*, dan *rsync* pada **Tugas 11**).
+  2. **Membutuhkan konsistensi dan isolasi lingkungan yang terukur:** Ketika pembungkusan aplikasi beserta dependensinya ke dalam *image*/kontainer *custom* atau VM IaaS diperlukan agar hasil eksekusi konsisten di berbagai lingkungan tanpa bergantung pada *stack* bawaan PaaS.
+  3. **Membutuhkan keleluasaan sumber daya atau jaringan:** Ketika kebutuhan komputasi, penyimpanan, atau konfigurasi jaringan melampaui batasan paket/kuota PaaS.
+
+Sebaliknya, untuk aplikasi web standar yang cukup bergantung pada pustaka bahasa pemrograman dan tidak menuntut modifikasi OS *host*, penggunaan **PaaS** tetap lebih efisien karena mengurangi beban administrasi infrastruktur.
+
+Sebaliknya, jika aplikasi kalian berupa layanan web Python standar yang cukup bergantung pada package Python dan tidak menuntut modifikasi OS host, PaaS tetap lebih praktis karena mengurangi beban administrasi infrastruktur.
 
 ## Struktur Submission
 
