@@ -34,6 +34,7 @@ Jika kelompok kalian ingin coba platform lain (Railway, Fly.io, dll.) yang mungk
 
 1. Link aplikasi yang aktif + screenshot aplikasi diakses dari browser.
 2. Tabel perbandingan **tanggung jawab kalian vs tanggung jawab platform** (kaitkan ke *Shared Responsibility* yang akan dibahas lebih dalam di Tugas 14).
+
 | Aspek | Tanggung Jawab Kami | Tanggung Jawab Platform |
 |---|---|---|
 | Pusat data, server, jaringan | Tidak ada | Menyediakan dan merawat infrastruktur |
